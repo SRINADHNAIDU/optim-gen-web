@@ -1,0 +1,50 @@
+.upload-card {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+
+  mat-card-subtitle {
+    margin-top: 10px;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .file-input-wrapper {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    .file-name {
+      margin-left: 15px;
+      font-style: italic;
+      color: rgba(0, 0, 0, 0.7);
+    }
+  }
+
+  .progress-section {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+
+    mat-progress-bar {
+      height: 8px;
+      border-radius: 4px;
+    }
+
+    .progress-text {
+      margin-top: 5px;
+      color: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .upload-status {
+    margin-top: 15px;
+    font-weight: 500;
+  }
+
+  mat-card-actions {
+    padding-top: 20px;
+    display: flex;
+    justify-content: flex-end; // Align button to the right
+  }
+}

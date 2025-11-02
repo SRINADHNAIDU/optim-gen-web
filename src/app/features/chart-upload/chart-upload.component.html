@@ -1,0 +1,28 @@
+<mat-card class="upload-card">
+  <mat-card-header>
+    <mat-card-title>Upload Chart Updates</mat-card-title>
+    <mat-card-subtitle>Upload new Chart of Accounts updates for AI-driven analysis.</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="file-input-wrapper">
+      <input type="file" (change)="onFileSelected($event)" #fileInput hidden>
+      <button mat-raised-button color="primary" (click)="fileInput.click()">
+        <mat-icon>attach_file</mat-icon> Select File
+      </button>
+      <span class="file-name mat-body-1">{{ selectedFile ? selectedFile.name : 'No file selected' }}</span>
+    </div>
+
+    <div *ngIf="isUploading && uploadProgress > 0" class="progress-section">
+      <mat-progress-bar mode="determinate" [value]="uploadProgress"></mat-progress-bar>
+      <div class="progress-text mat-caption">{{ uploadProgress }}% uploaded</div>
+    </div>
+
+    <p *ngIf="uploadMessage" class="upload-status mat-body-2">{{ uploadMessage }}</p>
+
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="accent" (click)="onUpload()" [disabled]="!selectedFile || isUploading">
+      <mat-icon>analytics</mat-icon> Upload & Analyze
+    </button>
+  </mat-card-actions>
+</mat-card>
